@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Студия Роя — мастерская винтажной звукозаписи</title>
+  
+  <!-- Иконка вкладки -->
+  <link rel="icon" type="image/jpeg" href="sheet.jpg">
+  
+  <!-- Подключение красивых шрифтов -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #f5ede1;
+      --bg-alt: #ebdccb;
+      --ink: #2b1810;
+      --accent: #a83131;
+      --accent-dark: #7a1f1f;
+      --card: #fffaf3;
+      --border: #d8c3ae;
+    }
+    
+    /* Плавная прокрутка */
+    html { scroll-behavior: smooth; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-x: hidden; /* Защита от горизонтальной прокрутки */
+    }
+    
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    section { padding: 70px 0; }
+    section:nth-of-type(even) { background: var(--bg-alt); }
+    
+    /* Стили для анимации появления блоков */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Заголовки */
+    h1, h2, h3 { 
+      font-family: 'Lora', serif; 
+      font-weight: 600; 
+      color: var(--ink);
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; margin-bottom: 16px; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 32px; }
+    h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all .3s ease;
+    }
+    .btn:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(168, 49, 49, 0.2); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+    .btn-outline:hover { background: var(--accent); color: #fff; }
+
+    /* ШАПКА */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(245, 237, 225, .95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 12px 0; flex-wrap: wrap;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--ink);
+      font-family: 'Lora', serif;
+      font-size: 1.4rem; font-weight: 600; letter-spacing: .5px;
+    }
+    .logo-img { height: 50px; width: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    
+    nav ul { display: flex; gap: 24px; list-style: none; flex-wrap: wrap; }
+    nav a { 
+      color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero { text-align: center; padding-top: 80px; }
+    .hero p.subtitle { max-width: 650px; margin: 16px auto 32px; font-size: 1.1rem; color: #5a473c; }
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero-visual { margin-top: 48px; display: flex; justify-content: center; align-items: center; }
+    .hero-img {
+      max-width: 450px; width: 100%; height: auto;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    /* УСЛУГИ */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px 24px; display: flex; flex-direction: column; gap: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card .btn { margin-top: auto; align-self: flex-start; }
+
+    /* ПОРТФОЛИО */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .gallery figure {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; 
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+    
+    .thumb-container {
+      height: 260px; 
+      background: #fdf6e8;
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .gallery img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    .gallery figure:hover img { transform: scale(1.05); }
+
+    .gallery figcaption { 
+      padding: 16px; font-size: .95rem; text-align: center; 
+      margin-top: auto; font-weight: 500;
+    }
+
+    /* СНЯТИЕ ОПАСЕНИЙ */
+    .reassurance { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .reassurance p { font-size: 1.05rem; }
+    .reassurance ul { list-style: none; display: grid; gap: 16px; }
+    .reassurance li { padding-left: 32px; position: relative; font-weight: 500; }
+    .reassurance li::before { 
+      content: "✓"; position: absolute; left: 0; top: -2px; 
+      color: var(--accent); font-weight: bold; font-size: 1.2rem;
+    }
+
+    /* В ЦИФРАХ */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; text-align: center; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+    .stat .num { font-family: 'Lora', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--accent); font-weight: 600; line-height: 1; }
+    .stat .label { margin-top: 8px; color: #6b574a; font-size: 0.95rem; font-weight: 500; }
+
+    /* КАК ЭТО РАБОТАЕТ */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; counter-reset: step; }
+    .step { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px 24px; position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+    .step::before {
+      counter-increment: step; content: counter(step);
+      position: absolute; top: -18px; left: 24px;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center; 
+      font-family: 'Lora', serif; font-size: 1.2rem; font-weight: 600;
+      box-shadow: 0 4px 10px rgba(168, 49, 49, 0.3);
+    }
+
+    /* КОНТАКТЫ */
+    .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .contact-list { list-style: none; display: grid; gap: 16px; font-size: 1.05rem; }
+    .contact-list a { color: var(--accent); text-decoration: none; font-weight: 500; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+    .contact-list a:hover { border-color: var(--accent); }
+    
+    form { display: grid; gap: 16px; background: var(--card); padding: 32px; border-radius: 16px; border: 1px solid var(--border); }
+    form label { font-size: .95rem; font-weight: 500; }
+    form input, form textarea {
+      width: 100%; padding: 12px 16px; border: 1px solid var(--border);
+      border-radius: 10px; font-family: 'Montserrat', sans-serif; font-size: 1rem; background: #fff;
+      transition: border-color 0.2s;
+    }
+    form input:focus, form textarea:focus { outline: none; border-color: var(--accent); }
+    form textarea { min-height: 120px; resize: vertical; }
+
+    /* ПОДВАЛ */
+    footer { background: var(--ink); color: #e9dfd2; padding: 48px 0; font-size: .9rem; }
+    footer a { color: #e9dfd2; text-decoration: underline; }
+    footer a:hover { color: #fff; }
+    footer .footer-grid { display: grid; gap: 16px; text-align: center; }
+
+    @media (max-width: 700px) {
+      .reassurance, .contacts { grid-template-columns: 1fr; }
+      .logo-img { height: 40px; }
+      .hero-img { max-width: 300px; }
+      form { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <img src="logo.png" alt="Логотип Студия Роя" class="logo-img">
+        <span>Студия Роя</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#stats">В цифрах</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <a href="#contacts" class="btn">Связаться с нами</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <h1>Мастерская винтажной звукозаписи</h1>
+      <p class="subtitle">Тёплый звук кассет, бережное отношение к технике и разговоры о винтажной аппаратуре — для тех, кто слышит разницу.</p>
+      <div class="hero-actions">
+        <a href="#contacts" class="btn">Написать в мессенджер</a>
+        <a href="#contacts" class="btn btn-outline">Записаться на консультацию</a>
+      </div>
+      
+      <div class="hero-visual">
+        <img src="logo.png" alt="Студия Роя" class="hero-img">
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2>Услуги</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Запись на кассеты</h3>
+            <p>Перенесём ваш звук на кассету — с тёплой сатурацией и вниманием к деталям. Подберём кассету и формат под вашу задачу.</p>
+            <a href="#contacts" class="btn">Уточнить стоимость</a>
+          </article>
+          <article class="card">
+            <h3>Оцифровка</h3>
+            <p>Аккуратно переведём кассеты и записи в цифру, сохранив характер звучания. Бережно работаем с раритетными носителями.</p>
+            <a href="#contacts" class="btn">Уточнить стоимость</a>
+          </article>
+          <article class="card">
+            <h3>Обсуждение винтажной аудиоаппаратуры</h3>
+            <p>Поговорим о вашей технике: подскажем, что и как, без навязывания услуг. Просто тёплый разговор по делу.</p>
+            <a href="#contacts" class="btn btn-outline">Связаться с нами</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <h2>Портфолио</h2>
+        <div class="gallery">
+          <figure>
+            <div class="thumb-container">
+              <img src="roya-1.png" alt="Роя с магнитофоном">
+            </div>
+            <figcaption>Оцифровка кассеты 1987 года</figcaption>
+          </figure>
+          <figure>
+            <div class="thumb-container">
+              <img src="roya-2.png" alt="Роя шагает с магнитофоном">
+            </div>
+            <figcaption>Запись на кассету для домашней студии</figcaption>
+          </figure>
+          <figure>
+            <div class="thumb-container">
+              <img src="roya-3.png" alt="Роя сидит с магнитофоном">
+            </div>
+            <figcaption>Оцифровка семейного архива кассет</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust">
+      <div class="container">
+        <h2>Почему нам можно доверять</h2>
+        <div class="reassurance">
+          <p>Мы понимаем, как важно доверить любимые кассеты и записи в надёжные руки. Поэтому работаем бережно, всё объясняем заранее и слышим ваш вкус.</p>
+          <ul>
+            <li>Бережно работаем с кассетами и записями</li>
+            <li>Заранее объясняем, что и сколько стоит</li>
+            <li>Даём гарантии на работы</li>
+            <li>Слышим ваш вкус и подстраиваемся под него</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats">
+      <div class="container">
+        <h2>В цифрах</h2>
+        <div class="stats">
+          <div class="stat"><div class="num" data-count="10">0</div><div class="label">лет опыта</div></div>
+          <div class="stat"><div class="num" data-count="500">0</div><div class="label">оцифрованных кассет</div></div>
+          <div class="stat"><div class="num" data-count="1000">0</div><div class="label">записанных кассет</div></div>
+          <div class="stat"><div class="num">∞</div><div class="label">постоянные клиенты</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <h2>Как это работает</h2>
+        <div class="steps">
+          <div class="step">Оставляете заявку</div>
+          <div class="step">Обсуждаем задачу и стоимость</div>
+          <div class="step">Записываем / оцифровываем</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container">
+        <h2>Контакты</h2>
+        <div class="contacts">
+          <div>
+            <ul class="contact-list">
+              <li>Мессенджер: <a href="https://t.me/studio_roya_demo" target="_blank" rel="noopener">t.me/studio_roya_demo</a></li>
+              <li>Email: <a href="mailto:hello@studio-roya.demo">hello@studio-roya.demo</a></li>
+              <li>ВК: <a href="https://vk.com/studio_roya_demo" target="_blank" rel="noopener">vk.com/studio_roya_demo</a></li>
+            </ul>
+          </div>
+          <form onsubmit="event.preventDefault();">
+            <label for="name">Имя</label>
+            <input id="name" type="text" placeholder="Как к вам обращаться">
+            <label for="contact">Контакт для связи</label>
+            <input id="contact" type="text" placeholder="Телефон, мессенджер или email">
+            <label for="message">Комментарий</label>
+            <textarea id="message" placeholder="Расскажите о задаче"></textarea>
+            <button type="submit" class="btn">Отправить заявку</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <p>© 2026 Студия Роя. Учебный проект.</p>
+      <p>Персонаж принадлежит правообладателю. Все данные вымышленные, контакты — заглушки.</p>
+      <p>После курса сайт снимается с публикации и закрывается от поисковиков (noindex/nofollow).</p>
+      <p>
+        <a href="https://t.me/studio_roya_demo" target="_blank" rel="noopener">Мессенджер</a> ·
+        <a href="mailto:hello@studio-roya.demo">Email</a> ·
+        <a href="https://vk.com/studio_roya_demo" target="_blank" rel="noopener">ВК</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // 1. Анимация счётчиков
+      var counters = document.querySelectorAll('.num[data-count]');
+      var animated = false;
+
+      function animateCounters() {
+        if (animated) return;
+        animated = true;
+        counters.forEach(function (el) {
+          var target = parseInt(el.getAttribute('data-count'), 10);
+          var duration = 1500;
+          var start = null;
+
+          function step(timestamp) {
+            if (!start) start = timestamp;
+            var progress = Math.min((timestamp - start) / duration, 1);
+            el.textContent = Math.floor(progress * target);
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              el.textContent = target;
+            }
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      var statsSection = document.getElementById('stats');
+      if ('IntersectionObserver' in window && statsSection) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCounters();
+              observer.disconnect();
+            }
+          });
+        }, { threshold: 0.3 });
+        observer.observe(statsSection);
+      } else {
+        animateCounters();
+      }
+
+      // 2. Анимация появления блоков при прокрутке
+      var revealElements = document.querySelectorAll('section');
+      
+      if ('IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(function(el) {
+          el.classList.add('fade-in');
+          revealObserver.observe(el);
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
